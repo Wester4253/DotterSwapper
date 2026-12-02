@@ -1,0 +1,210 @@
+# DotterSwapper Profile Configuration
+# Place this file in your dotfiles root directory
+
+# Files/directories to symlink (source -> target relative to $HOME)
+links = {
+    # Hyprland config
+    ".config/hypr" = ".config/hypr",
+    ".config/waybar" = ".config/waybar",
+    ".config/rofi" = ".config/rofi",
+    ".config/kitty" = ".config/kitty",
+    ".config/fish" = ".config/fish",
+    ".config/nvim" = ".config/nvim",
+    ".config/starship.toml" = ".config/starship.toml",
+    
+    # Shell configs
+    ".zshrc" = ".zshrc",
+    ".bashrc" = ".bashrc",
+    ".gitconfig" = ".gitconfig",
+    ".tmux.conf" = ".tmux.conf",
+    
+    # Scripts and binaries
+    "scripts" = ".local/bin",
+    "bin" = ".local/bin",
+}
+
+# Files to copy instead of symlink (for machine-specific configs)
+copies = {
+    ".gitconfig.local" = ".gitconfig",
+    ".env.local" = ".env",
+}
+
+# Directories to create
+dirs = [
+    ".local/share/fonts",
+    ".local/share/themes",
+    ".local/share/icons",
+    ".config/fish/functions",
+    ".config/systemd/user",
+    "screenshots",
+    "projects",
+]
+
+# Pre-apply hooks (run before applying dotfiles)
+pre_hooks = [
+    { name = "Backup existing configs", command = "mkdir -p ~/.config.backup && cp -r ~/.config/hypr ~/.config.backup/ 2>/dev/null || true", shell = "fish" },
+    { name = "Stop services", command = "systemctl --user stop waybar hyprpaper 2>/dev/null || true", shell = "fish", continue_on_error = true },
+]
+
+# Post-apply hooks (run after applying dotfiles)
+post_hooks = [
+    { name = "Reload Hyprland", command = "hyprctl reload 2>/dev/null || true", shell = "fish", continue_on_error = true },
+    { name = "Restart Waybar", command = "pkill waybar && waybar &", shell = "fish", continue_on_error = true },
+    { name = "Update font cache", command = "fc-cache -fv ~/.local/share/fonts", shell = "fish" },
+    { name = "Reload fish", command = "source ~/.config/fish/config.fish 2>/dev/null || true", shell = "fish", continue_on_error = true },
+    { name = "Set wallpaper", command = "hyprpaper &", shell = "fish", continue_on_error = true },
+]
+
+# Packages to install automatically
+packages = {
+    # Official Arch repositories
+    pacman = [
+        "hyprland",
+        "hyprpaper",
+        "hyprlock",
+        "hypridle",
+        "waybar",
+        "rofi-wayland",
+        "kitty",
+        "fish",
+        "starship",
+        "zoxide",
+        "fzf",
+        "ripgrep",
+        "fd",
+        "bat",
+        "eza",
+        "neovim",
+        "git",
+        "github-cli",
+        "docker",
+        "docker-compose",
+        "lazygit",
+        "btop",
+        "htop",
+        "fastfetch",
+        "grim",
+        "slurp",
+        "wl-clipboard",
+        "cliphist",
+        "swaync",
+        "swaybg",
+        "polkit-kde-agent",
+        "networkmanager",
+        "bluez",
+        "bluez-utils",
+        "pipewire",
+        "pipewire-pulse",
+        "pipewire-alsa",
+        "wireplumber",
+        "pavucontrol",
+        "brightnessctl",
+        "playerctl",
+        "noto-fonts",
+        "noto-fonts-emoji",
+        "ttf-jetbrains-mono-nerd",
+        "ttf-font-awesome",
+        "adw-gtk-theme",
+        "papirus-icon-theme",
+    ],
+    
+    # AUR packages (requires yay or paru)
+    aur = [
+        "hyprpicker",
+        "hyprshot",
+        "waybar-module-pacman-updates-git",
+        "waybar-module-memory-git",
+        "wlogout",
+        "nwg-look",
+        "vesktop",
+        "zen-browser-bin",
+        "visual-studio-code-bin",
+        "1password",
+        "1password-cli",
+    ],
+    
+    # Cargo packages
+    cargo = [
+        "starship",
+        "zoxide",
+        "atuin",
+        "broot",
+        "du-dust",
+        "git-delta",
+        "hyperfine",
+        "tokei",
+    ],
+    
+    # NPM packages (global)
+    npm = [
+        "@antfu/ni",
+        "pnpm",
+        "typescript",
+        "tsx",
+        "eslint",
+        "prettier",
+    ],
+    
+    # Pip packages (user)
+    pip = [
+        "pywal",
+        "requests",
+        "beautifulsoup4",
+    ],
+    
+    # Flatpak packages
+    flatpak = [
+        "org.gnome.TextEditor",
+        "com.github.tchx84.Flatseal",
+        "com.obsproject.Studio",
+        "org.telegram.desktop",
+        "com.spotify.Client",
+        "com.discordapp.Discord",
+    ],
+}
+
+# Environment variables to set
+env_vars = {
+    "EDITOR" = "nvim",
+    "VISUAL" = "nvim",
+    "TERMINAL" = "kitty",
+    "BROWSER" = "zen-browser",
+    "SHELL" = "/usr/bin/fish",
+    "XDG_CURRENT_DESKTOP" = "Hyprland",
+    "XDG_SESSION_DESKTOP" = "hyprland",
+    "QT_QPA_PLATFORM" = "wayland",
+    "QT_QPA_PLATFORMTHEME" = "qt5ct",
+    "SDL_VIDEODRIVER" = "wayland",
+    "_JAVA_AWT_WM_NONREPARENTING" = "1",
+    "MOZ_ENABLE_WAYLAND" = "1",
+    "MOZ_DBUS_REMOTE" = "1",
+}
+
+# Files to backup before applying
+backup_patterns = [
+    "*.bak",
+    "*.backup",
+    "*.orig",
+    ".config.backup/**",
+]
+
+# Ignore patterns (glob) - files/dirs not to process
+ignore = [
+    ".git",
+    ".git/**",
+    "*.md",
+    "README*",
+    "LICENSE",
+    "dotterswapper.toml",
+    ".DS_Store",
+    "*.swp",
+    "*.swo",
+    "node_modules",
+    "target",
+    ".cargo",
+    "__pycache__",
+    "*.pyc",
+    ".pytest_cache",
+    ".mypy_cache",
+    ".ruff_cache",
+]

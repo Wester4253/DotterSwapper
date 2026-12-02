@@ -1,0 +1,19 @@
+# Git ignore for dotfiles repo
+.DS_Store
+*.swp
+*.swo
+*~
+*.bak
+*.backup
+*.orig
+node_modules
+target
+.cargo
+__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.env
+.env.local
+*.log

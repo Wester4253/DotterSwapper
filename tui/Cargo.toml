@@ -1,0 +1,28 @@
+[package]
+name = "dotterswapper-tui"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+authors = { workspace = true }
+
+[[bin]]
+name = "dotterswapper-tui"
+path = "src/main.rs"
+
+[dependencies]
+dotterswapper-core = { path = "../core" }
+ratatui = { workspace = true }
+crossterm = { workspace = true }
+color-eyre = { workspace = true }
+tui-textarea = { workspace = true }
+tui-input = { workspace = true }
+ratatui-image = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+clap = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
