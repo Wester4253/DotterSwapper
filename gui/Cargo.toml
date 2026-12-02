@@ -1,0 +1,31 @@
+[package]
+name = "dotterswapper-gui"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+authors = { workspace = true }
+
+[[bin]]
+name = "dotterswapper-gui"
+path = "src/main.rs"
+
+[dependencies]
+dotterswapper-core = { path = "../core" }
+eframe = { workspace = true }
+egui = { workspace = true }
+egui_extras = { workspace = true }
+egui_notify = { workspace = true }
+rfd = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+clap = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+poll-promise = { workspace = true }
+image = { workspace = true }
+shellexpand = { workspace = true }
+futures = { workspace = true }
